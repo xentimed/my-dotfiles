@@ -1,0 +1,48 @@
+format = """\
+[](fg:green)\
+$os\
+[](bg:green fg:#a7c080)\
+$username\
+[](bg:#a7c080 fg:#dbbc7f)\
+$directory\
+[ ](fg:#dbbc7f)\
+$git_branch\
+$git_status\
+$all\
+$character"""
+
+[username]
+show_always = true
+format = '[$user ](bg:#a7c080 fg:#2d353b)'
+disabled = false
+
+[os]
+disabled = false
+style = 'bg:#a7c080 fg:#2d353b'
+
+[cmd_duration]
+format = "[$duration](fg:#e67e80)"
+
+[directory]
+format = "[$path](bg:#dbbc7f fg:#2d353b)"
+truncation_length = 2
+truncation_symbol = "…/"
+
+[character]
+success_symbol = "[](bold #a7c080)"
+error_symbol = "[✗](bold #e67e80)"
+disabled = false
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Scripts" = "󰲋 "
+
+[git_branch]
+symbol = " "
+format = '[$symbol$branch]($style)'
+
+[git_status]
+format = '[$all_status$ahead_behind]($style)'

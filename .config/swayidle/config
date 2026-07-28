@@ -1,0 +1,26 @@
+general {
+    lock_cmd = pidof swaylock || swaylock -f -c 2d353b
+    before_sleep_cmd = swaylock -f -c 2d353b
+    after_sleep_cmd = swaymsg "output * power on"
+}
+
+listener {
+    timeout = 100
+    on-timeout = swaymsg "output * dpms off"
+}
+
+listener {
+    timeout = 800
+    on-timeout = notify-send "System" "You are about to be locked out!"
+}
+
+listener {
+    timeout = 1000
+    on-timeout = swaylock -f -c 2d353b
+}
+
+listener {
+    timeout = 2400
+    on-timeout = swaymsg "output * dpms off"
+    on-resume = swaymsg "output * dpms on"
+}

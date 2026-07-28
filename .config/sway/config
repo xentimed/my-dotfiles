@@ -1,0 +1,147 @@
+# ============================================================
+# Sway config — adapted from Eli's Hyprland Dotfiles
+# Theme: Everforest Dark Medium
+# ============================================================
+
+### Colors (Everforest Dark Medium)
+set $bg        #2d353b
+set $bg-alt    #343f44
+set $border    #475258
+set $fg        #d3c6aa
+set $fg2       #859289
+set $green     #a7c080
+set $aqua      #83c092
+set $yellow    #dbbc7f
+set $orange    #e69875
+set $red       #e67e80
+set $blue      #7fbbb3
+set $magenta   #d699b6
+
+### Variables
+set $mod Mod4
+set $left Left
+set $down Down
+set $up Up
+set $right Right
+set $term alacritty
+set $fileManager nautilus
+set $menu rofi -show drun
+set $lock swaylock -f -c 2d353b
+
+### Output configuration
+# Monitor setup — uncomment and set your own
+# output DP-4 resolution 1920x1080 position 552,0
+# output DP-5 resolution 1920x1080 position 1632,416
+
+# Default wallpaper
+exec swaybg -i ~/wallpapers/pywallpaper.jpg -m fill
+
+### Input configuration
+input type:keyboard {
+    xkb_layout us
+}
+input type:touchpad {
+    natural_scroll enabled
+    tap enabled
+}
+
+### Gaps and border
+gaps inner 2
+gaps outer 10
+default_border pixel 0
+smart_borders on
+hide_edge_borders smart
+
+### Window colors
+client.focused          $green  $green  $bg     $green
+client.focused_inactive $border $border $bg     $border
+client.unfocused        $border $border $bg-alt $border
+client.urgent           $red    $red    $bg     $red
+client.placeholder      $border $border $bg-alt $border
+client.background       $bg
+
+### Floating window settings
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="bubble"] floating enable
+for_window [window_role="dialog"] floating enable
+for_window [window_type="dialog"] floating enable
+for_window [window_type="menu"] floating enable
+for_window [app_id="pavucontrol"] floating enable; resize set 800 600; center
+for_window [app_id="blueman-manager"] floating enable
+for_window [app_id="nm-connection-editor"] floating enable
+for_window [app_id="swaync-control-center"] floating enable
+for_window [title="impala"] floating enable; resize set 900 700; center
+for_window [title="bluetui"] floating enable; resize set 800 600; center
+for_window [title="wiremix"] floating enable; resize set 900 700; center
+
+### Startup
+exec waybar
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+
+### Idle
+exec swayidle -w \
+    timeout 300 'swaylock -f -c 2d353b' \
+    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep 'swaylock -f -c 2d353b'
+
+### Keybindings
+bindsym $mod+Return exec $term
+bindsym $mod+Q kill
+bindsym $mod+E exec $fileManager
+bindsym $mod+Space exec $menu
+bindsym $mod+F fullscreen toggle
+bindsym $mod+T floating toggle
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+bindsym $mod+P splittoggle
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+bindsym $mod+l exec swaylock -f -c 2d353b
+bindsym $mod+M exec swaymsg exit
+bindsym $mod+Shift+C reload
+bindsym $mod+Shift+R restart
+bindsym Print exec grim -g "$(slurp)" ~/Screenshots/$(date +%Y%m%d-%H%M%S).png
+bindsym Shift+Print exec grim ~/Screenshots/$(date +%Y%m%d-%H%M%S).png
+bindsym Ctrl+Print exec grim -g "$(slurp -o)" ~/Screenshots/$(date +%Y%m%d-%H%M%S).png
+bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioPlay exec playerctl play-pause
+bindsym XF86AudioNext exec playerctl next
+bindsym XF86AudioPrev exec playerctl previous
+bindsym XF86MonBrightnessUp exec brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym $mod+Shift+Space exec swaymsg scratchpad show
+bindsym $mod+Tab exec wlogout -b 2
+bindsym Alt+w exec ~/.config/sway/wallpaper.sh
+floating_modifier $mod normal
+bindsym $mod+Shift+Q exec swaynag -t warning -m "Exit Sway?" -b "Yes" "exit"
+include /etc/sway/config.d/*

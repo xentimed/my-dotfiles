@@ -1,0 +1,15 @@
+configuration {
+    modes: "drun";
+    display-drun: "";
+    drun-display-format: "{icon} {name}";
+    icon-theme: "Papirus";
+    show-icons: true;
+    drun-icon-size: 24;
+    terminal: "alacritty";
+    disable-history: true;
+    fixed-num-lines: true;
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+@theme "~/.config/rofi/everforest.rasi"
