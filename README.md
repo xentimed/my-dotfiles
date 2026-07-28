@@ -2,7 +2,7 @@
 
 Everforest Dark Medium themed Sway desktop config.
 
-![Preview](https://via.placeholder.com/800x400?text=Screenshot)
+![Preview](preview.png)
 
 ## Components
 
